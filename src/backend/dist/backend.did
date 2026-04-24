@@ -1,0 +1,342 @@
+type VoiceCommentPage = 
+ record {
+   comments: vec VoiceComment;
+   hasMore: bool;
+   nextCursor: opt nat;
+ };
+type VoiceComment = 
+ record {
+   audioUrl: text;
+   authorPrincipal: principal;
+   createdAt: int;
+   durationSeconds: nat;
+   id: nat;
+ };
+type VideoId = nat;
+type VideoFeedPage = 
+ record {
+   hasMore: bool;
+   nextCursor: opt VideoId;
+   videos: vec Video;
+ };
+type Video = 
+ record {
+   audioMeta: opt AudioMeta;
+   caption: text;
+   commentCount: nat;
+   creatorId: principal;
+   creatorName: text;
+   id: VideoId;
+   isLiked: bool;
+   isSaved: bool;
+   likeCount: nat;
+   saveCount: nat;
+   shareCount: nat;
+   thumbnailUrl: text;
+   videoUrl: text;
+   voiceCommentCount: nat;
+ };
+type UserProfile = 
+ record {
+   avatarUrl: opt text;
+   bio: text;
+   createdAt: Timestamp;
+   displayName: text;
+   email: opt text;
+   followerCount: nat;
+   followingCount: nat;
+   id: UserId;
+   phone: opt text;
+ };
+type UserPage = 
+ record {
+   hasMore: bool;
+   nextCursor: opt UserId;
+   users: vec UserProfile;
+ };
+type UserId = principal;
+type UpdateProfileArgs = 
+ record {
+   avatarUrl: opt text;
+   bio: opt text;
+   displayName: opt text;
+   email: opt text;
+   phone: opt text;
+ };
+type Timestamp = int;
+type SoundId = nat;
+type Sound = 
+ record {
+   artistName: text;
+   audioUrl: text;
+   creatorPrincipal: principal;
+   id: SoundId;
+   soundName: text;
+   spotifyUrl: opt text;
+   videoCount: nat;
+ };
+type SendMessageArgs = 
+ record {
+   attachment: opt MessageAttachment;
+   content: text;
+   toPrincipal: principal;
+ };
+type SaveResult = 
+ record {
+   isSaved: bool;
+   saveCount: nat;
+   videoId: VideoId;
+ };
+type PagePostPage = 
+ record {
+   hasMore: bool;
+   nextCursor: opt nat;
+   posts: vec PagePost;
+ };
+type PagePost = 
+ record {
+   authorPrincipal: principal;
+   content: text;
+   createdAt: Timestamp;
+   id: nat;
+   imageUrl: opt text;
+   likeCount: nat;
+   pageId: PageId;
+   videoUrl: opt text;
+ };
+type PageListPage = 
+ record {
+   hasMore: bool;
+   nextCursor: opt PageId;
+   pages: vec Page;
+ };
+type PageId = nat;
+type Page = 
+ record {
+   coverImageUrl: opt text;
+   createdAt: Timestamp;
+   description: text;
+   followerCount: nat;
+   id: PageId;
+   isPublic: bool;
+   name: text;
+   ownerPrincipal: principal;
+ };
+type MessagePage = 
+ record {
+   hasMore: bool;
+   messages: vec Message;
+   nextBeforeMessageId: opt MessageId;
+ };
+type MessageId = nat;
+type MessageAttachment = 
+ variant {
+   audioUrl: text;
+   imageUrl: text;
+   videoUrl: text;
+ };
+type Message = 
+ record {
+   attachment: opt MessageAttachment;
+   content: text;
+   fromPrincipal: principal;
+   id: MessageId;
+   read: bool;
+   timestamp: int;
+   toPrincipal: principal;
+ };
+type LikeResult = 
+ record {
+   isLiked: bool;
+   likeCount: nat;
+   videoId: VideoId;
+ };
+type JoinGroupResult = 
+ record {
+   groupId: GroupId;
+   isMember: bool;
+   memberCount: nat;
+ };
+type GroupRole = 
+ variant {
+   creator;
+   member;
+   moderator;
+ };
+type GroupPostPage = 
+ record {
+   hasMore: bool;
+   nextCursor: opt nat;
+   posts: vec GroupPost;
+ };
+type GroupPost = 
+ record {
+   authorPrincipal: principal;
+   content: text;
+   createdAt: Timestamp;
+   groupId: GroupId;
+   id: nat;
+   imageUrl: opt text;
+   likeCount: nat;
+   videoUrl: opt text;
+ };
+type GroupMemberPage = 
+ record {
+   hasMore: bool;
+   members: vec GroupMember;
+   nextCursor: opt principal;
+ };
+type GroupMember = 
+ record {
+   joinedAt: Timestamp;
+   role: GroupRole;
+   userId: principal;
+ };
+type GroupListPage = 
+ record {
+   groups: vec Group;
+   hasMore: bool;
+   nextCursor: opt GroupId;
+ };
+type GroupId = nat;
+type Group = 
+ record {
+   coverImageUrl: opt text;
+   createdAt: Timestamp;
+   creatorPrincipal: principal;
+   description: text;
+   id: GroupId;
+   isPublic: bool;
+   memberCount: nat;
+   name: text;
+ };
+type GetMessagesArgs = 
+ record {
+   beforeMessageId: opt MessageId;
+   conversationId: ConversationId;
+   limit: nat;
+ };
+type GetConversationsArgs = 
+ record {
+   beforeUpdatedAt: opt int;
+   limit: nat;
+ };
+type FollowResult = 
+ record {
+   followerCount: nat;
+   isFollowing: bool;
+   userId: UserId;
+ };
+type CreatePagePostArgs = 
+ record {
+   content: text;
+   imageUrl: opt text;
+   pageId: PageId;
+   videoUrl: opt text;
+ };
+type CreatePageArgs = 
+ record {
+   coverImageUrl: opt text;
+   description: text;
+   isPublic: bool;
+   name: text;
+ };
+type CreateGroupPostArgs = 
+ record {
+   content: text;
+   groupId: GroupId;
+   imageUrl: opt text;
+   videoUrl: opt text;
+ };
+type CreateGroupArgs = 
+ record {
+   coverImageUrl: opt text;
+   description: text;
+   isPublic: bool;
+   name: text;
+ };
+type ConversationPage = 
+ record {
+   conversations: vec Conversation;
+   hasMore: bool;
+   nextBeforeUpdatedAt: opt int;
+ };
+type ConversationId = text;
+type Conversation = 
+ record {
+   id: ConversationId;
+   lastMessage: opt Message;
+   participants: vec principal;
+   unreadCount: nat;
+   updatedAt: int;
+ };
+type AudioMeta = 
+ record {
+   artistName: opt text;
+   audioUrl: opt text;
+   soundName: text;
+   spotifyUrl: opt text;
+ };
+type AddVoiceCommentArgs = 
+ record {
+   audioUrl: text;
+   durationSeconds: nat;
+   videoId: VideoId;
+ };
+type AddVideoWithAudioArgs = 
+ record {
+   artistName: opt text;
+   audioUrl: opt text;
+   caption: text;
+   creatorName: text;
+   soundName: opt text;
+   spotifyUrl: opt text;
+   thumbnailUrl: text;
+   videoUrl: text;
+ };
+service : {
+  addSound: (soundName: text, artistName: text, audioUrl: text, spotifyUrl:
+   opt text) -> (Sound);
+  addVideo: (creatorName: text, caption: text, videoUrl: text, thumbnailUrl:
+   text, audioMeta: opt AudioMeta) -> (Video);
+  addVideoWithAudio: (args: AddVideoWithAudioArgs) -> (Video);
+  addVoiceComment: (args: AddVoiceCommentArgs) -> (opt VoiceComment);
+  createGroup: (args: CreateGroupArgs) -> (Group);
+  createPage: (args: CreatePageArgs) -> (Page);
+  followPage: (pageId: PageId) -> (bool);
+  getConversations: (args: GetConversationsArgs) -> (ConversationPage) query;
+  getFollowers: (userId: UserId, cursor: opt UserId, limit: nat) ->
+   (UserPage) query;
+  getFollowing: (userId: UserId, cursor: opt UserId, limit: nat) ->
+   (UserPage) query;
+  getGroup: (groupId: GroupId) -> (opt Group) query;
+  getGroupMembers: (groupId: GroupId, cursor: opt principal, limit: nat) ->
+   (GroupMemberPage) query;
+  getGroupPosts: (groupId: GroupId, cursor: opt nat, limit: nat) ->
+   (GroupPostPage) query;
+  getGroups: (cursor: opt GroupId, limit: nat) -> (GroupListPage) query;
+  getMessages: (args: GetMessagesArgs) -> (MessagePage) query;
+  getMyProfile: () -> (UserProfile);
+  getPage: (pageId: PageId) -> (opt Page) query;
+  getPagePosts: (pageId: PageId, cursor: opt nat, limit: nat) ->
+   (PagePostPage) query;
+  getPages: (cursor: opt PageId, limit: nat) -> (PageListPage) query;
+  getSavedVideos: (cursor: opt VideoId, limit: nat) -> (VideoFeedPage) query;
+  getSound: (id: SoundId) -> (opt Sound) query;
+  getUnreadCount: () -> (nat) query;
+  getUserProfile: (userId: UserId) -> (opt UserProfile) query;
+  getVideo: (videoId: VideoId) -> (opt Video) query;
+  getVideoFeed: (cursor: opt VideoId, limit: nat) -> (VideoFeedPage) query;
+  getVoiceComments: (videoId: VideoId, cursor: opt nat, limit: nat) ->
+   (VoiceCommentPage) query;
+  joinGroup: (groupId: GroupId) -> (JoinGroupResult);
+  leaveGroup: (groupId: GroupId) -> (JoinGroupResult);
+  markConversationRead: (conversationId: ConversationId) -> ();
+  postToGroup: (args: CreateGroupPostArgs) -> (GroupPost);
+  postToPage: (args: CreatePagePostArgs) -> (PagePost);
+  sendMessage: (args: SendMessageArgs) -> (Message);
+  toggleFollow: (targetId: UserId) -> (FollowResult);
+  toggleLike: (videoId: VideoId) -> (opt LikeResult);
+  toggleSave: (videoId: VideoId) -> (opt SaveResult);
+  updateProfile: (args: UpdateProfileArgs) -> (UserProfile);
+}

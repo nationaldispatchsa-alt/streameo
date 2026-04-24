@@ -1,0 +1,31 @@
+{
+  "overview": "Streameo is a professional dark-mode social media platform combining TikTok-style vertical video feeds, WhatsApp-style messaging, and Facebook-style pages and groups. Features voice comment replies on videos, rich chat with media sharing, user profiles, and seamless media management.",
+  "features": [
+    "Vertical video feed with auto-play and snap scroll",
+    "Voice comment replies on videos",
+    "Grouped video layout (2-4 per view)",
+    "Spotify track integration on videos",
+    "Save and download videos/images",
+    "Direct messaging with voice messages",
+    "Chat media sharing (photos, videos, audio)",
+    "In-app camera capture for chat",
+    "Pages and Groups creation",
+    "Email and phone number authentication",
+    "User bio and profile section",
+    "Loading screen with Streameo logo",
+    "Dark mode throughout",
+    "From Lee Technologies footer"
+  ],
+  "category": "social-media",
+  "tags": [
+    "social-media",
+    "video",
+    "chat",
+    "dark-mode",
+    "tiktok",
+    "whatsapp",
+    "facebook",
+    "streameo"
+  ],
+  "last_updated": "2026-04-22T17:19:53.464Z"
+}
